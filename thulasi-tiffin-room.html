@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thulasi Tiffin Room — Filter Coffee & Tiffin, Coimbatore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coffee:#3E2415;
+    --coffee-deep:#2A1810;
+    --paper:#FBF3E3;
+    --brass:#C79A45;
+    --leaf:#445E3C;
+    --leaf-deep:#324430;
+    --chili:#A63D2C;
+    --cream-line: rgba(199,154,69,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--coffee);
+    font-family:'Work Sans', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--brass); color:var(--coffee-deep);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    mix-blend-mode:difference;
+    color:#fff;
+  }
+  nav .brand{font-family:'Fraunces', serif; font-size:1.05rem; font-weight:600; letter-spacing:0.03em;}
+  nav ul{list-style:none; display:flex; gap:32px; font-size:0.85rem;}
+  nav a{text-decoration:none; opacity:0.85; transition:opacity 0.2s;}
+  nav a:hover{opacity:1;}
+  @media(max-width:700px){ nav ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    background:radial-gradient(120% 100% at 15% 10%, #4A2A18 0%, var(--coffee) 45%, var(--coffee-deep) 100%);
+    color:var(--paper);
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items:center;
+    padding: 0 6vw;
+    position:relative;
+  }
+  .hero-copy .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--brass);}
+  .hero-copy h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.02;
+    max-width:9.5ch;
+  }
+  .hero-copy p{
+    font-size:1.05rem;
+    max-width:36ch;
+    opacity:0.82;
+    margin-top:26px;
+    line-height:1.6;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-block;
+    border:1px solid transparent;
+    transition:transform 0.25s ease, background 0.25s ease;
+  }
+  .btn-primary{background:var(--chili); color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px); background:#8f3323;}
+  .btn-ghost{border-color:rgba(251,243,227,0.35); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--brass); color:var(--brass);}
+
+  /* signature: davarah + tumbler pour */
+  .pour-scene{
+    position:relative;
+    height:460px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .steam span{
+    position:absolute;
+    bottom:290px;
+    width:3px; height:40px;
+    background:linear-gradient(to top, rgba(251,243,227,0.5), transparent);
+    border-radius:3px;
+    animation:steamRise 3.2s ease-in-out infinite;
+    filter:blur(1px);
+  }
+  .steam span:nth-child(1){left:calc(50% - 14px); animation-delay:0s;}
+  .steam span:nth-child(2){left:calc(50% - 2px); animation-delay:0.9s;}
+  .steam span:nth-child(3){left:calc(50% + 10px); animation-delay:1.7s;}
+  @keyframes steamRise{
+    0%{transform:translateY(0) scaleY(1); opacity:0;}
+    20%{opacity:0.7;}
+    100%{transform:translateY(-70px) scaleY(1.6); opacity:0;}
+  }
+  .davarah{
+    position:absolute; top:40px; left:50%; transform:translateX(-50%);
+    width:70px; height:90px;
+  }
+  .davarah .pot{
+    width:100%; height:100%;
+    background:linear-gradient(160deg, var(--brass), #8a6a2c);
+    border-radius:8px 8px 22px 22px / 8px 8px 40px 40px;
+    position:relative;
+    box-shadow: inset 0 -10px 18px rgba(0,0,0,0.25);
+  }
+  .davarah .spout{
+    position:absolute; bottom:14px; right:-16px;
+    width:22px; height:8px;
+    background:#8a6a2c;
+    border-radius:0 6px 6px 0;
+  }
+  .pour-stream{
+    position:absolute; top:120px; left:50%; transform:translateX(6px);
+    width:3px; height:0px;
+    background:linear-gradient(to bottom, #6b3a1d, var(--coffee));
+    animation:pourDown 3.2s ease-in-out infinite;
+    border-radius:2px;
+  }
+  @keyframes pourDown{
+    0%{height:0px; opacity:0;}
+    15%{opacity:1;}
+    45%{height:150px;}
+    55%{height:150px;}
+    70%{height:0px; opacity:0;}
+    100%{height:0px; opacity:0;}
+  }
+  .tumbler{
+    position:relative;
+    width:88px; height:120px;
+    background:linear-gradient(160deg, #d9b25f, var(--brass));
+    border-radius:6px 6px 18px 18px / 6px 6px 30px 30px;
+    box-shadow: inset 0 -14px 20px rgba(0,0,0,0.22), 0 18px 40px rgba(0,0,0,0.35);
+    overflow:hidden;
+  }
+  .tumbler .fill{
+    position:absolute; bottom:0; left:0; right:0;
+    height:20%;
+    background:linear-gradient(to top, #2A1810, #4A2A18);
+    animation:fillUp 3.2s ease-in-out infinite;
+  }
+  @keyframes fillUp{
+    0%{height:20%;}
+    45%{height:20%;}
+    55%{height:20%;}
+    70%{height:78%;}
+    100%{height:78%;}
+  }
+  .scroll-cue{
+    position:absolute; bottom:36px; left:6vw;
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    color:rgba(251,243,227,0.55);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{width:1px; height:34px; background:rgba(251,243,227,0.35); position:relative; overflow:hidden;}
+  .scroll-cue .line::after{
+    content:''; position:absolute; top:-34px; left:0; width:100%; height:34px;
+    background:var(--brass);
+    animation:lineDrop 2s ease-in-out infinite;
+  }
+  @keyframes lineDrop{0%{top:-34px;} 100%{top:34px;}}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr; padding-top:120px; text-align:left;}
+    .pour-scene{height:280px; margin-top:20px;}
+  }
+
+  /* ---------- STORY ---------- */
+  section{padding:110px 6vw;}
+  .story{
+    display:grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap:70px;
+    align-items:center;
+  }
+  .leaf-block{
+    aspect-ratio: 4/5;
+    background:
+      radial-gradient(140% 100% at 20% 0%, var(--leaf) 0%, var(--leaf-deep) 60%);
+    border-radius:6px 60px 6px 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .leaf-block::before{
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(120deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 26px);
+  }
+  .leaf-block .badge{
+    position:absolute; bottom:26px; left:26px;
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    color:var(--paper);
+    background:rgba(0,0,0,0.25);
+    padding:8px 14px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.2);
+  }
+  .story .eyebrow{
+    font-family:'Space Mono', monospace; font-size:0.75rem; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--chili); margin-bottom:18px;
+  }
+  .story h2{font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:24px; max-width:14ch;}
+  .story p{line-height:1.75; opacity:0.85; max-width:52ch; margin-bottom:16px;}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--coffee); color:var(--paper);}
+  .menu-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; flex-wrap:wrap; gap:20px;}
+  .menu-head .eyebrow{
+    font-family:'Space Mono', monospace; font-size:0.75rem; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--brass);
+  }
+  .menu-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--cream-line);
+    border-top:1px solid var(--cream-line);
+    border-bottom:1px solid var(--cream-line);
+  }
+  .menu-item{
+    background:var(--coffee);
+    padding:26px 8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:20px;
+  }
+  .menu-item .name{font-family:'Fraunces', serif; font-size:1.15rem;}
+  .menu-item .desc{font-size:0.85rem; opacity:0.6; margin-top:6px; max-width:36ch;}
+  .menu-item .price{font-family:'Space Mono', monospace; color:var(--brass); white-space:nowrap;}
+  @media(max-width:700px){ .menu-grid{grid-template-columns:1fr;} }
+
+  /* ---------- TIMINGS ---------- */
+  .timings{
+    background:var(--leaf-deep);
+    color:var(--paper);
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+  }
+  .timings .col .eyebrow{
+    font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--brass); margin-bottom:14px;
+  }
+  .timings .col h3{font-size:1.4rem; margin-bottom:10px;}
+  .timings .col p{opacity:0.8; line-height:1.7; font-size:0.95rem;}
+  @media(max-width:800px){ .timings{grid-template-columns:1fr; gap:50px;} }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    background:var(--paper);
+    text-align:center;
+  }
+  .contact h2{font-size:clamp(2rem,5vw,3.4rem); max-width:16ch; margin:0 auto 30px;}
+  .contact .btn-primary{padding:18px 40px; font-size:0.9rem;}
+  footer{
+    background:var(--coffee-deep);
+    color:rgba(251,243,227,0.55);
+    padding:36px 6vw;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    font-size:0.8rem;
+    font-family:'Space Mono', monospace;
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Thulasi Tiffin Room</div>
+  <ul>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#timings">Visit</a></li>
+    <li><a href="#contact">Order</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Coimbatore · Est. 1978</div>
+    <h1>Filter coffee,<br>poured the<br>proper way.</h1>
+    <p>Banana-leaf tiffin and degree coffee, made the way it's been made on this street for three generations — no shortcuts, no sugar substitutes, no rush.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#menu">See the menu</a>
+      <a class="btn btn-ghost" href="#contact">Order on WhatsApp</a>
+    </div>
+  </div>
+  <div class="pour-scene">
+    <div class="steam"><span></span><span></span><span></span></div>
+    <div class="davarah"><div class="pot"><div class="spout"></div></div></div>
+    <div class="pour-stream"></div>
+    <div class="tumbler"><div class="fill"></div></div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>SCROLL</div>
+</section>
+
+<section class="story reveal" id="story">
+  <div class="leaf-block">
+    <div class="badge">Since 1978 · 3rd generation</div>
+  </div>
+  <div>
+    <div class="eyebrow">How it started</div>
+    <h2>A tiffin stall that never stopped opening at 6 AM.</h2>
+    <p>Thulasi Tiffin Room began as a four-table stall run by Thulasi Ammal, serving idli and filter coffee to mill workers before their morning shift. Her grandson still measures the coffee decoction in the same brass davarah, filtered the night before and never reheated twice.</p>
+    <p>Everything on the menu is made fresh through the morning — once a tiffin item sells out, it comes off the board till the next batch. That's the only rule that's never changed.</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <div>
+      <div class="eyebrow">This morning's tiffin</div>
+      <h2>Fresh till it runs out</h2>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div><div class="name">Sambar Idli</div><div class="desc">Steamed rice cakes, slow-cooked lentil sambar</div></div>
+      <div class="price">₹40</div>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">Ghee Roast Dosa</div><div class="desc">Crisp fermented crepe, served with three chutneys</div></div>
+      <div class="price">₹70</div>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">Medu Vada</div><div class="desc">Crisp-edged lentil doughnuts, coconut chutney</div></div>
+      <div class="price">₹45</div>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">Ven Pongal</div><div class="desc">Rice & moong dal, black pepper, cashew</div></div>
+      <div class="price">₹50</div>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">Rava Kesari</div><div class="desc">Semolina sweet, saffron, ghee-roasted cashew</div></div>
+      <div class="price">₹35</div>
+    </div>
+    <div class="menu-item">
+      <div><div class="name">Degree Filter Coffee</div><div class="desc">Overnight decoction, frothed in brass tumbler</div></div>
+      <div class="price">₹25</div>
+    </div>
+  </div>
+</section>
+
+<section class="timings reveal" id="timings">
+  <div class="col">
+    <div class="eyebrow">Hours</div>
+    <h3>6:00 AM – 11:00 AM</h3>
+    <p>Breakfast tiffin service<br>4:00 PM – 7:30 PM evening tiffin</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">Location</div>
+    <h3>Ram Nagar, Coimbatore</h3>
+    <p>Near the old bus stand,<br>opposite Amman Koil street</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">Seating</div>
+    <h3>18 seats, 4 tables</h3>
+    <p>No reservations — it moves<br>quickly, mornings especially</p>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <h2>Order ahead, skip the line.</h2>
+  <a class="btn btn-primary" href="https://wa.me/910000000000" target="_blank">Message us on WhatsApp →</a>
+</section>
+
+<footer>
+  <div>Thulasi Tiffin Room — Coimbatore</div>
+  <div>Website by Savi · Web Design</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
